@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SANTX PAINEL</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Oxanium:wght@300;400;600;800&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(circle at top,#8b0000 0%,#000 70%);
+  font-family:'Oxanium',sans-serif;
+  color:#fff;
+  overflow:hidden;
+}
+
+/* FUNDO ANIMADO */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(circle at 30% 20%,rgba(255,0,0,.25),transparent 60%),
+    radial-gradient(circle at 70% 80%,rgba(255,0,0,.18),transparent 65%);
+  animation:bgMove 6s infinite alternate ease-in-out;
+}
+@keyframes bgMove{
+  from{transform:scale(1)}
+  to{transform:scale(1.15)}
+}
+
+.center{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  z-index:1;
+}
+
+.card{
+  width:92%;
+  max-width:440px;
+  background:rgba(0,0,0,.35);
+  border:2px solid rgba(255,0,0,.8);
+  border-radius:28px;
+  padding:40px 30px;
+  backdrop-filter:blur(18px);
+  box-shadow:
+    0 0 45px rgba(255,0,0,.75),
+    inset 0 0 35px rgba(255,0,0,.2);
+  text-align:center;
+  animation:fadeIn .9s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:scale(1.08)}
+  to{opacity:1;transform:scale(1)}
+}
+
+.title{
+  font-family:'Orbitron',sans-serif;
+  font-size:38px;
+  font-weight:900;
+  color:#ff1a1a;
+  letter-spacing:4px;
+  text-shadow:
+    0 0 20px rgba(255,0,0,.9),
+    0 0 45px rgba(255,0,0,.8);
+  animation:glow 2.5s infinite alternate;
+}
+
+@keyframes glow{
+  from{text-shadow:0 0 15px rgba(255,0,0,.6)}
+  to{text-shadow:0 0 50px rgba(255,0,0,1)}
+}
+
+button,select{
+  width:100%;
+  padding:18px;
+  margin-top:18px;
+  border-radius:22px;
+  border:2px solid rgba(255,0,0,.7);
+  background:rgba(0,0,0,.6);
+  color:#fff;
+  font-size:15px;
+  outline:none;
+}
+
+button{
+  font-family:'Orbitron',sans-serif;
+  font-size:18px;
+  letter-spacing:3px;
+  cursor:pointer;
+  background:linear-gradient(135deg,#ff0000,#5a0000);
+  box-shadow:0 0 35px rgba(255,0,0,.9);
+  transition:.35s;
+}
+
+button:hover{
+  transform:scale(1.07);
+  box-shadow:0 0 60px rgba(255,0,0,1);
+}
+
+.hidden{display:none}
+
+.menu{
+  display:grid;
+  gap:14px;
+}
+
+.result{
+  margin-top:20px;
+  background:rgba(0,0,0,.55);
+  padding:18px;
+  border-radius:20px;
+  border:1px solid rgba(255,0,0,.7);
+  line-height:1.6;
+  animation:up .5s ease;
+}
+
+@keyframes up{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- TELA INICIAL -->
+<div class="center" id="home">
+  <div class="card">
+    <div class="title">SANTX PAINEL 🩸</div>
+    <button style="margin-top:40px" onclick="enter()">ENTRAR</button>
+  </div>
+</div>
+
+<!-- PAINEL -->
+<div class="center hidden" id="panel">
+  <div class="card">
+    <div class="menu">
+      <button onclick="start()">GERADOR DE SENSI</button>
+      <button onclick="start()">AIM PRECISION</button>
+      <button onclick="start()">FPS + RESOLUTION</button>
+    </div>
+
+    <div id="step" class="hidden"></div>
+    <div id="out"></div>
+  </div>
+</div>
+
+<script>
+const home=document.getElementById("home");
+const panel=document.getElementById("panel");
+const step=document.getElementById("step");
+const out=document.getElementById("out");
+
+function r(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+
+function enter(){
+  home.classList.add("hidden");
+  panel.classList.remove("hidden");
+}
+
+function start(){
+  out.innerHTML="";
+  step.classList.remove("hidden");
+  step.innerHTML=`
+    <select id="device">
+      <option disabled selected>Dispositivo</option>
+      <option>iPhone 8 / X</option>
+      <option>iPhone 11 / 12</option>
+      <option>iPhone 13 / 14</option>
+      <option>iPhone 15 / 16 / 17 Pro Max</option>
+      <option>Samsung</option>
+      <option>Xiaomi / Poco</option>
+      <option>Motorola</option>
+      <option>Asus ROG</option>
+    </select>
+
+    <select id="pref">
+      <option disabled selected>Preferência</option>
+      <option>Baixa</option>
+      <option>Média</option>
+      <option>Alta</option>
+    </select>
+
+    <button onclick="gen()">GERAR</button>
+  `;
+}
+
+function gen(){
+  const p=document.getElementById("pref").value;
+  const d=document.getElementById("device").value;
+
+  const base=p==="Alta"?r(175,198):p==="Média"?r(150,175):r(120,150);
+  const resL=p==="Alta"?r(2600,3800):p==="Média"?r(1600,2600):r(900,1600);
+  const resR=p==="Alta"?r(700,1100):p==="Média"?r(1200,2000):r(2000,3000);
+
+  out.innerHTML=`
+    <div class="result">
+      📱 <b>${d}</b><br>
+      🎯 Perfil: ${p}<br><br>
+
+      🔥 Sensibilidade FF<br>
+      Geral: ${base}<br>
+      Red Dot: ${base-10}<br>
+      2x: ${base-20}<br>
+      4x: ${base-35}<br><br>
+
+      📐 Resolutioner<br>
+      Esquerda: ${resL}<br>
+      Direita: ${resR}<br><br>
+
+      🎯 AIM PRECISION<br>
+      MP40: ${r(175,200)}<br>
+      XM8: ${r(150,180)}<br>
+      UMP: ${r(165,195)}
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
